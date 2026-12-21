@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff"><title>MarketLab V4.0 — 创业经营模拟</title>
+<meta name="theme-color" content="#ffffff"><title>MarketLab V4.1 — 创业经营模拟</title>
 <link rel="icon" href="brand-mark.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light;--bg:#f7f9fb;--paper:#fff;--ink:#172537;--muted:#657387;--line:#e1e7ed;--green:#087f69;--green-soft:#e6f5f0;--red:#b83d50;--blue:#315cc4;--gold:#aa7225;--radius:14px}
@@ -30,20 +30,20 @@ dialog{width:min(490px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1
 <section id="dashboard" class="page active">
 <div id="loadingGame" class="card empty" hidden>正在恢复经营档案…</div>
 <div id="launcher" class="launcher card" hidden style="padding:0">
-<div class="launch-top"><div><div class="eyebrow">MARKETLAB · 新创业生涯</div><h1>从一家小公司开始。</h1><p>选择你的行业，在变化的市场中经营自己的企业。每一次选择都会影响未来的公司。</p></div><div class="initial"><span>初始游戏资金</span><strong>$100,000</strong></div></div>
-<div class="launch-body"><h2>选择你的创业方向</h2><p class="sub">不同产品与行业具有不同成本、产能和需求。</p><div class="sector-grid" id="sectorChoices"></div><div class="launch-actions"><div class="field"><label for="companyName">公司名称（可自定义）</label><input class="input" id="companyName" maxlength="32" placeholder="输入公司名称"></div><button class="btn primary" id="startGame">开启创业生涯</button></div><p class="launch-note">游戏中的资金、公司、商品及市场变化均为虚构。无需充值，无真实资金交易。</p><button class="btn btn-sm" id="importGuest" hidden style="margin-top:10px">使用本设备的访客进度</button></div></div>
+<div class="launch-top"><div><div class="eyebrow">MARKETLAB · 新创业生涯</div><h1>从一家小公司开始。</h1><p>选择你的行业，在变化的市场中经营自己的企业。每一次选择都会影响未来的公司。</p></div><div class="initial"><span>初始游戏资金</span><strong>£15,000</strong></div></div>
+<div class="launch-body"><h2>选择你的创业方向</h2><p class="sub">不同产品与行业具有不同成本、产能和需求。</p><div class="sector-grid" id="sectorChoices"></div><div class="launch-actions"><div class="field"><label for="companyName">公司名称（可自定义）</label><input class="input" id="companyName" maxlength="32" placeholder="输入公司名称"></div><button class="btn primary" id="startGame">开启创业生涯</button></div><p class="launch-note">游戏中的英镑为虚拟资金。公司、商品及市场变化均为虚构，无需充值。</p><button class="btn btn-sm" id="importGuest" hidden style="margin-top:10px">使用本设备的访客进度</button></div></div>
 <div id="game" hidden>
 <div class="heading"><div><div class="eyebrow" id="gameRank">创业公司</div><h1 id="companyTitle">我的企业</h1><p id="monthTitle">第 1 年 · 第 1 月</p></div><div class="tag" id="monthBadge">经营月 01</div></div>
 <div class="metrics">
-<div class="card metric"><label>可用经营现金</label><strong id="cash">$100,000</strong><small>初始游戏资金 $100,000</small></div>
-<div class="card metric"><label>上月营业额</label><strong id="sales">$0</strong><small id="salesDetail">等待首次营业</small></div>
-<div class="card metric"><label>上月经营利润</label><strong id="profit">$0</strong><small id="profitDetail">收入减去生产及经营开支</small></div>
+<div class="card metric"><label>可用经营现金</label><strong id="cash">£15,000</strong><small>初始游戏资金 £15,000</small></div>
+<div class="card metric"><label>上月营业额</label><strong id="sales">£0</strong><small id="salesDetail">等待首次营业</small></div>
+<div class="card metric"><label>上月经营利润</label><strong id="profit">£0</strong><small id="profitDetail">收入减去生产及经营开支</small></div>
 <div class="card metric"><label>顾客满意度</label><strong id="satisfaction">58/100</strong><small id="satisfactionDetail">产品与服务体验</small></div>
 </div>
 <div class="grid">
 <div class="stack">
-<article class="card"><div class="row"><div><h2>企业经营趋势</h2><p class="sub">最近 12 个经营月 · 经营现金</p></div><div class="legend"><i></i>现金</div></div><div class="chart-wrap"><canvas id="cashChart" aria-label="公司经营现金走势图"></canvas></div><p class="chart-note" id="chartNote">完成首月经营后，曲线将记录你的实际游戏进度。</p><div class="mini-metrics"><div><span>累计营业额</span><strong id="totalRevenue">$0</strong></div><div><span>累计经营利润</span><strong id="totalProfit">$0</strong></div><div><span>盈利月份</span><strong id="profitableMonths">0</strong></div></div></article>
-<article class="card"><div class="row"><h2>公司实力</h2><span class="tag" id="sectorLabel"></span></div><p class="sub" id="productLabel"></p><div id="companyStats"></div><div class="mini-metrics"><div><span>月度产能</span><strong id="capacityStat">0</strong></div><div><span>基础材料成本</span><strong id="unitStat">$0</strong></div><div><span>经营阶段</span><strong id="rankStat">创业</strong></div></div></article>
+<article class="card"><div class="row"><div><h2>企业经营趋势</h2><p class="sub">最近 12 个经营月 · 经营现金</p></div><div class="legend"><i></i>现金</div></div><div class="chart-wrap"><canvas id="cashChart" aria-label="公司经营现金走势图"></canvas></div><p class="chart-note" id="chartNote">完成首月经营后，曲线将记录你的实际游戏进度。</p><div class="mini-metrics"><div><span>累计营业额</span><strong id="totalRevenue">£0</strong></div><div><span>累计经营利润</span><strong id="totalProfit">£0</strong></div><div><span>盈利月份</span><strong id="profitableMonths">0</strong></div></div></article>
+<article class="card"><div class="row"><h2>公司实力</h2><span class="tag" id="sectorLabel"></span></div><p class="sub" id="productLabel"></p><div id="companyStats"></div><div class="mini-metrics"><div><span>月度产能</span><strong id="capacityStat">0</strong></div><div><span>基础材料成本</span><strong id="unitStat">£0</strong></div><div><span>经营阶段</span><strong id="rankStat">创业</strong></div></div></article>
 <article class="card"><div class="row"><h2>阶段目标</h2><button class="btn btn-sm" data-jump="achievements">查看全部</button></div><div id="compactGoals"></div></article></div>
 <aside class="stack">
 <article class="card"><div class="row"><h2>本月决策</h2><span class="tag">每月一次</span></div><p class="sub">安排生产和经营计划，再结算本月。</p>
@@ -62,7 +62,7 @@ dialog{width:min(490px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1
 <section id="market" class="page"><div class="heading"><div><h1>产业动态</h1><p id="worldDate">虚构市场每日更新 · 每次访问会看到新的行业需求</p></div><span class="tag">游戏世界</span></div><div class="sector-tiles" id="marketTiles"></div><article class="card"><div class="row"><h2>虚构竞争企业</h2><span class="tag">仅经营信息</span></div><p class="sub">了解游戏世界中各行业的产品和竞争环境。</p><div class="table-scroll"><table><thead><tr><th>企业</th><th>所属行业</th><th>主要产品</th><th>行业需求指数</th><th>较昨日变化</th></tr></thead><tbody id="competitors"></tbody></table></div></article><p class="info spaced">行业需求指数随现实日期更新，表示虚构消费者需求强弱。它不是证券价格或行情；离开游戏期间不会自动发生经营支出。</p></section>
 <section id="history" class="page"><div class="heading"><div><h1>经营记录</h1><p>回顾每个月的决定、营业额、支出、利润和现金余额。</p></div></div><article class="card"><div id="historyEmpty" class="empty">暂无经营记录。完成首月结算后，报告会自动存档。</div><div id="historyTable" class="table-scroll" hidden><table><thead><tr><th>月份 / 决策</th><th>销量</th><th>营业额</th><th>支出</th><th>利润</th><th>期末现金</th></tr></thead><tbody id="historyRows"></tbody></table></div></article></section>
 <section id="achievements" class="page"><div class="heading"><div><h1>创业成就</h1><p id="achievementCount">已解锁 0 / 9</p></div></div><div class="achievement-grid" id="achievementGrid"></div></section>
-</main><footer class="foot">MarketLab V4.0 · 原创虚构企业经营游戏 · 无充值、无真实资金、无证券交易</footer>
+</main><footer class="foot">MarketLab V4.1 · 原创虚构企业经营游戏 · 无充值、无真实资金、无证券交易</footer>
 </div>
 <dialog id="authDialog" class="auth-dialog"><div class="row"><div class="brand"><img src="brand-mark.svg" alt="MarketLab 云朵羊标志"><strong>MarketLab</strong></div><button class="btn btn-sm" id="closeAuth" type="button" aria-label="关闭登录窗口">关闭</button></div>
 <section id="authGuest"><h2 id="authHeading">登录 MarketLab</h2><p id="authIntro">使用用户名和密码，继续你的创业生涯。</p><form id="loginForm"><label for="loginName">用户名</label><input type="text" id="loginName" autocomplete="username" spellcheck="false" maxlength="160" placeholder="中文、英文、数字、符号或 emoji" required><label for="loginPassword">密码</label><input type="password" id="loginPassword" autocomplete="current-password" placeholder="请输入密码" maxlength="128" required><button class="btn primary btn-block" id="sendLink" type="submit">登录</button></form><button id="switchMode" class="btn btn-block" style="margin-top:8px" type="button">创建新账号</button><p style="font-size:11px;margin:12px 0 0">不需要邮箱。密码须符合身份验证服务的安全要求。没有邮箱的账号无法通过邮件找回；请使用独立密码。</p></section>
@@ -71,7 +71,9 @@ dialog{width:min(490px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script>
 "use strict";
 
+// Internal game units are unchanged to keep previous saves compatible. Displayed virtual currency is scaled to GBP (not a live exchange rate).
 const CAPITAL=100000;
+const GAME_GBP_PER_UNIT=0.15;
 const SECTORS=[
  {id:"tech",icon:"◈",name:"星桥电子",industry:"消费电子",product:"智能桌面设备",description:"高附加值产品，但研发和材料成本较高。",price:189,unit:104,demand:240,capacity:300,fixed:13800,color:"#315cc4"},
  {id:"eco",icon:"⌁",name:"青禾设计",industry:"绿色生活",product:"可持续生活用品",description:"需求相对稳定，品牌与供应效率很重要。",price:79,unit:39,demand:480,capacity:580,fixed:10500,color:"#147d6d"},
@@ -122,7 +124,7 @@ const ACHIEVEMENTS=[
  {id:"quality",icon:"◈",name:"品质标杆",desc:"产品品质达到 85",test:s=>s.quality>=85},
  {id:"customer",icon:"♡",name:"顾客认可",desc:"顾客满意度达到 90",test:s=>s.service>=90},
  {id:"year",icon:"♛",name:"第一周年",desc:"完成 12 个月",test:s=>s.month>=13},
- {id:"million",icon:"▥",name:"百万销售",desc:"累计营业额达到 $1,000,000",test:s=>s.totalRevenue>=1000000},
+ {id:"million",icon:"▥",name:"十五万销售",desc:"累计营业额达到 £150,000",test:s=>s.totalRevenue>=1000000},
  {id:"twoYears",icon:"✳",name:"稳步成长",desc:"完成 24 个月",test:s=>s.month>=25}
 ];
 function getPlan(s,actionId,priceId,production,day){
@@ -157,7 +159,7 @@ function validState(s){
 }
 
 const $=id=>document.getElementById(id);
-const money=n=>Number(n||0).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const money=n=>(Number(n||0)*GAME_GBP_PER_UNIT).toLocaleString("en-GB",{style:"currency",currency:"GBP",minimumFractionDigits:0,maximumFractionDigits:2});
 const signedMoney=n=>(n>0?"+":"")+money(n);
 const signedPct=n=>(n>=0?"+":"")+n.toFixed(1)+"%";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -316,7 +318,7 @@ function plot(canvas,points,labels,{color="#087f69",format=v=>money(v),small=fal
  ctx.beginPath();ctx.arc(X(points.length-1),Y(points[points.length-1]),small?2:4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
  if(!small){ctx.fillStyle="#657387";ctx.textAlign="center";for(let i=0;i<labels.length;i++)if(i===0||i===labels.length-1||i%Math.max(1,Math.ceil(labels.length/5))===0)ctx.fillText(labels[i],X(i),h-8)}
 }
-function drawCash(){if(!g)return;const h=g.history.slice(0,12).reverse(),pts=h.map(x=>x.cash),labels=h.map(x=>"M"+x.month);if(g.month<=13){pts.unshift(CAPITAL);labels.unshift("起点")}if(!pts.length){pts.push(CAPITAL);labels.push("起点")}plot($("cashChart"),pts,labels,{format:v=>"$"+Math.round(v/1000)+"k"})}
+function drawCash(){if(!g)return;const h=g.history.slice(0,12).reverse(),pts=h.map(x=>x.cash),labels=h.map(x=>"M"+x.month);if(g.month<=13){pts.unshift(CAPITAL);labels.unshift("起点")}if(!pts.length){pts.push(CAPITAL);labels.push("起点")}plot($("cashChart"),pts,labels,{format:v=>(v<0?"−":"")+"£"+(Math.abs(v)*GAME_GBP_PER_UNIT/1000).toLocaleString("en-GB",{maximumFractionDigits:1})+"k"})}
 function renderMarket(){
  const day=worldDay();set("worldDate","游戏日期："+new Date(epoch+day*86400000).toISOString().slice(0,10)+" · 虚构市场每日更新");
  $("marketTiles").innerHTML=SECTORS.map((b,i)=>{let v=demandIndex(i,day),prev=demandIndex(i,Math.max(0,day-1)),diff=(v/prev-1)*100;return '<article class="card sector-tile"><label>'+b.industry+' · 需求指数</label><div class="row"><strong>'+v.toFixed(1)+'</strong><small class="'+(diff>0?"up":diff<0?"down":"")+'">'+signedPct(diff)+'</small></div><div class="chart-wrap"><canvas id="demandChart'+i+'" aria-label="'+b.industry+'虚构需求指数"></canvas></div><small style="color:var(--muted)">最近 14 天 · 较昨日'+(g&&day>g.lastVisit?' · 较上次结算 '+signedPct((v/demandIndex(i,g.lastVisit)-1)*100):'')+'</small></article>'}).join("");
