@@ -27,6 +27,17 @@ const url = Deno.env.get("SUPABASE_URL") || "";
 const key = serverKey();
 const admin = url && key ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
 
+async function accountIdentity(raw: string) {
+  const display=String(raw).normalize("NFC").trim();
+  const canonical=display.normalize("NFKC").toLowerCase();
+  if(!display||[...display].length>80||/[\u0000-\u001f\u007f]/u.test(display))return null;
+  if(/^[a-z0-9_]{3,24}$/.test(canonical))return {display,alias:canonical+"@marketlab.example"};
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonical));
+  const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+  return {display,alias:"u-"+hash.slice(0,52)+"@marketlab.example"};
+}
+function validPassword(password: unknown){return typeof password==="string"&&password.length>0&&new TextEncoder().encode(password).length<=72}
+
 Deno.serve(async (req) => {
   if (req.headers.get("Origin") !== siteOrigin) return respond(403, { error: "origin_not_allowed" });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
@@ -37,9 +48,9 @@ Deno.serve(async (req) => {
     const raw = await req.text();
     if (raw.length > 2048) return respond(413, { error: "request_too_large" });
     const body = JSON.parse(raw);
-    const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
+    const account = typeof body.username === "string" ? await accountIdentity(body.username) : null;
     const password = typeof body.password === "string" ? body.password : "";
-    if (!/^[a-z0-9_]{3,24}$/.test(username) || password.length < 12 || password.length > 128) {
+    if (!account || !validPassword(password)) {
       return respond(400, { error: "invalid_username_or_password" });
     }
 
@@ -50,17 +61,18 @@ Deno.serve(async (req) => {
 
     // Internal non-deliverable alias. This is not a real email identity or a
     // verification claim. The account intentionally has no email recovery.
-    const alias = username + "@marketlab.example";
+    const alias = account.alias;
     const { error } = await admin.auth.admin.createUser({
       email: alias,
       password,
       email_confirm: true,
-      user_metadata: { username, marketlab_account: true },
+      user_metadata: { username: account.display, marketlab_account: true },
     });
     if (error) {
       if (["email_exists", "user_already_exists"].includes(error.code || "")) {
         return respond(409, { error: "username_unavailable" });
       }
+      if (error.code === "weak_password" || error.code === "validation_failed" || /password/i.test(error.message || "")) return respond(400, { error: "password_rejected" });
       return respond(400, { error: "registration_failed" });
     }
     return respond(201, { ok: true });
