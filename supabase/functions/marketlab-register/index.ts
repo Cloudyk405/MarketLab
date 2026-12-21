@@ -1,9 +1,10 @@
 // Public signup endpoint for MarketLab EDUCATIONAL profiles only.
 // Deploy as "marketlab-register". It must accept signed-out registration requests.
 // No admin key belongs in the browser or repository.
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const siteOrigin = "https://cloudyk405.github.io";
+const clientPublishableKey = "sb_publishable_vzuUldqxxFS8_f-uciUK2w_5JfWOC6v"; // This key is intended for public browser clients.
 const cors = {
   "Access-Control-Allow-Origin": siteOrigin,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -42,6 +43,7 @@ Deno.serve(async (req) => {
   if (req.headers.get("Origin") !== siteOrigin) return respond(403, { error: "origin_not_allowed" });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return respond(405, { error: "method_not_allowed" });
+  if (req.headers.get("apikey") !== clientPublishableKey) return respond(401, { error: "invalid_client_key" });
   if (!admin) return respond(503, { error: "service_unavailable" });
   try {
     if (Number(req.headers.get("Content-Length") || 0) > 2048) return respond(413, { error: "request_too_large" });
