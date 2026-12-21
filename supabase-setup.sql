@@ -11,7 +11,7 @@ create table if not exists public.marketlab_profiles (
   last_seen_at timestamptz not null default now()
 );
 alter table public.marketlab_profiles enable row level security;
-revoke all on table public.marketlab_profiles from anon, authenticated;
+revoke all on table public.marketlab_profiles from public, anon, authenticated;
 grant select, insert, update on table public.marketlab_profiles to authenticated;
 drop policy if exists "marketlab profile select own" on public.marketlab_profiles;
 drop policy if exists "marketlab profile insert own" on public.marketlab_profiles;
@@ -37,7 +37,7 @@ create table if not exists public.marketlab_experiments (
 create index if not exists marketlab_experiments_owner_time
   on public.marketlab_experiments(user_id, created_at desc);
 alter table public.marketlab_experiments enable row level security;
-revoke all on table public.marketlab_experiments from anon, authenticated;
+revoke all on table public.marketlab_experiments from public, anon, authenticated;
 grant select, insert, delete on table public.marketlab_experiments to authenticated;
 drop policy if exists "marketlab experiment select own" on public.marketlab_experiments;
 drop policy if exists "marketlab experiment insert own" on public.marketlab_experiments;
