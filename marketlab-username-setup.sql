@@ -12,7 +12,7 @@ grant select, insert, update, delete on public.marketlab_signup_rate to service_
 create or replace function public.marketlab_allow_signup()
 returns boolean
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 declare
