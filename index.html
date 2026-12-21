@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c111a">
-<title>MarketLab V2 — 市场实验室</title>
+<title>MarketLab V3 — 市场实验室</title>
 <style>
 :root{--bg:#0b1018;--panel:#121a27;--panel2:#162132;--line:#253246;--fg:#e9edf5;--muted:#94a3b8;--teal:#20d5b0;--red:#f0808d;--blue:#6d9ff8;--yellow:#fbc967}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,select,input{font:inherit} button{cursor:pointer;color:var(--fg)} button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
@@ -51,11 +51,19 @@
 <article class="card bottom"><h2>理解检测</h2><p class="sub" id="quizCounter"></p><h3 id="question"></h3><div id="options"></div><div id="answerExplain" class="note" style="display:none"></div><button class="button" id="nextQuestion" style="display:none;margin-top:12px">下一题</button></article></section>
 <section class="page" id="history"><div class="heading"><div><h1>实验记录</h1><p>对比同一组虚构市场在不同参数下的结果。</p></div><button class="button" id="clearHistory">清除记录</button></div><article class="card"><div class="table-wrap"><table><thead><tr><th>实验情景</th><th>假设组合</th><th>期末资产</th><th>变化率</th><th>最大回撤</th></tr></thead><tbody id="records"></tbody></table></div><p id="noRecords" class="empty">尚无记录。运行一次情景实验即可保存结果。</p></article></section>
 </main>
-<footer class="foot">MarketLab V2 · 教育模拟 · 所有市场、指数与事件均为虚构。不连接券商、真实行情或资金账户；不提供投资建议。</footer>
+<footer class="foot">MarketLab V3 · 教育模拟 · 所有市场、指数与事件均为虚构。不连接券商、真实行情或资金账户；不提供投资建议。</footer>
 </div>
 <dialog id="authDialog" class="auth-dialog">
 <div class="row-flex"><div class="brand"><div class="logo">M</div><strong>MarketLab</strong></div><button class="close" id="closeAuth" type="button" aria-label="关闭登录窗口">关闭</button></div>
-<section id="authGuest"><h2>你的学习档案</h2><p>使用邮箱登录。在新设备上继续你的实验和学习进度。</p><form id="loginForm"><label for="loginEmail">邮箱地址</label><input type="email" autocomplete="email" id="loginEmail" placeholder="name@example.com" required maxlength="254"><button class="button btn-primary" id="sendLink" type="submit" style="width:100%">发送登录链接</button></form><div class="note">首次使用会创建学习档案。登录链接由身份验证服务发送，不需要在本站设置密码。访客模式仍可使用。</div></section>
+<section id="authGuest">
+<h2 id="authHeading">登录 MarketLab</h2><p id="authIntro">使用用户名和密码，继续你的学习档案。</p>
+<form id="loginForm"><label for="loginName">用户名</label><input type="text" id="loginName" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" placeholder="3–24 位英文、数字或下划线" required pattern="[A-Za-z0-9_]{3,24}">
+<label for="loginPassword">密码</label><input type="password" id="loginPassword" autocomplete="current-password" placeholder="至少 12 个字符" minlength="12" maxlength="128" required>
+<button class="button btn-primary" id="sendLink" type="submit" style="width:100%">登录</button></form>
+<button id="switchMode" class="button" style="width:100%;margin-top:8px" type="button">创建新账号</button>
+<p style="font-size:11px;margin:12px 0 0">不需要邮箱。请妥善保管密码：没有邮箱的账号无法通过邮件找回。</p>
+<details style="margin-top:14px;color:var(--muted);font-size:12px"><summary>旧版邮箱档案登录</summary><form id="legacyLogin" style="margin-top:12px"><label for="loginEmail">已注册的邮箱</label><input type="email" autocomplete="email" id="loginEmail" placeholder="name@example.com" required maxlength="254"><button class="button" type="submit" id="legacyLink">发送旧版登录链接</button></form></details>
+</section>
 <section id="authUser" hidden><h2>云端学习档案</h2><p id="signedInEmail"></p><div class="note">不同账号的实验记录互相隔离。仅保存虚拟学习进度，不涉及真实证券账户或资金。</div><button class="button btn-primary" id="retrySync" style="width:100%;margin-top:12px">重新同步</button><button class="button" id="signOut" style="width:100%;margin-top:8px">退出登录</button></section>
 <div class="auth-msg" id="authMessage" role="status" aria-live="polite"></div>
 </dialog>
@@ -85,11 +93,8 @@ function guestState(){const g=readLocal("marketlab.guest.v2",{});selection=scene
 function saveGuestPreferences(){return writeLocal("marketlab.guest.v2",{scene:selection,preset,quiz_index:questionIndex,last_seen_at:new Date().toISOString()})}
 function setSync(text,status=""){const el=$("syncStatus");el.className="account-status "+status;el.replaceChildren();const dot=document.createElement("span");dot.className="sync-indicator";el.append(dot,document.createTextNode(text))}
 function authMsg(text,status=""){let m=$("authMessage");m.textContent=text;m.className="auth-msg "+status}
-function accountUI(){ $("accountBtn").textContent=activeUser?"我的档案":"登录 / 注册";$("authGuest").hidden=!!activeUser;$("authUser").hidden=!activeUser;$("signedInEmail").textContent=activeUser?.email||"已登录";$("retrySync").disabled=loading}
-function repaintAccountState(){selectScene(selection);$("preset").value=preset;$("accountBtn").onclick=()=>{accountUI();authMsg("");$("authDialog").showModal()};$("closeAuth").onclick=()=>$("authDialog").close();
-$("loginForm").onsubmit=async e=>{e.preventDefault();if(!db){authMsg("账号服务暂未加载。","err");return}const email=$("loginEmail").value.trim();if(!email)return;const b=$("sendLink");b.disabled=true;b.textContent="正在发送…";try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:SITE_URL,shouldCreateUser:true}});if(error)throw error;authMsg("登录链接已发送。请检查邮箱（包括垃圾邮件），点击邮件中的链接返回网站。","ok")}catch(error){authMsg("发送失败，请检查邮箱地址或稍后重试。","err");console.warn("MarketLab auth",error?.status||error?.code||"unknown")}finally{b.disabled=false;b.textContent="发送登录链接"}};
-$("retrySync").onclick=()=>applySession(currentSession,true);$("signOut").onclick=async()=>{if(!db)return;const {error}=await db.auth.signOut({scope:"local"});if(error)authMsg("退出失败，请重试。","err");else{await applySession(null);authMsg("已退出。","ok")}};
-guestState();repaintAccountState();initializeAuth();setInterval(renderDaily,60000);renderDaily()}
+function accountUI(){ $("accountBtn").textContent=activeUser?"我的档案":"登录 / 注册";$("authGuest").hidden=!!activeUser;$("authUser").hidden=!activeUser;$("signedInEmail").textContent=activeUser?.user_metadata?.username||activeUser?.email||"已登录";$("retrySync").disabled=loading}
+function repaintAccountState(){selectScene(selection);$("preset").value=preset;updateAllocation();data=simulate(selection,preset);updateResults();renderHistory();showQuiz();renderDaily()}
 const epoch=Date.UTC(2026,11,21);
 function dayIndex(date){let time=date?Date.parse(date):Date.now();if(!Number.isFinite(time))time=Date.now();return Math.max(0,Math.floor((time-epoch)/86400000))}
 function syntheticIndex(i,day){const dr=[.00031,.00015,.00024,.00006][i];const a=[.055,.025,.042,.002][i];let phase=.9+i*.7;let drift=dr*day;let fluctuation=a*(Math.sin(day*.31+phase)-Math.sin(phase))+.45*a*(Math.sin(day*.071+phase*2)-Math.sin(phase*2));return 100*Math.exp(drift+fluctuation)}
@@ -169,5 +174,27 @@ $("run").onclick=async()=>{const button=$("run");button.disabled=true;try{data=s
 $("clearHistory").onclick=$("reset").onclick=async()=>{if(!confirm(activeUser?"清除当前账号的全部实验记录？":"清除本设备保存的访客实验记录？"))return;if(activeUser){if(!cloudReady){setSync("暂时无法访问云端记录","err");return}let uid=activeUser.id;const {error}=await db.from("marketlab_experiments").delete().eq("user_id",uid);if(error){setSync("清除失败，请重试","err");return}if(activeUser?.id!==uid)return;setSync("云端实验记录已清除","ok")}else{try{localStorage.removeItem("marketlab.history.v1")}catch{}}history=[];renderHistory()};
 $("nextQuestion").onclick=()=>{questionIndex=(questionIndex+1)%questions.length;showQuiz();savePreferences()};
 const cv=$("chart");cv.addEventListener("pointermove",e=>{if(!geometry||!data)return;let rect=cv.getBoundingClientRect(),x=e.clientX-rect.left,i=Math.min(12,Math.max(0,Math.round((x-geometry.l)/(geometry.r-geometry.l)*12)));let tip=$("tooltip");if(x<geometry.l||x>geometry.r){tip.style.display="none";return}tip.innerHTML=(i===0?"起点":i+" 月")+"<br>学习组合 "+money(data.portfolio[i])+"<br>市场基准 "+money(data.benchmark[i]);tip.style.display="block";tip.style.left=Math.max(0,Math.min(x+8,rect.width-tip.offsetWidth-4))+"px";tip.style.top="12px"});cv.addEventListener("pointerleave",()=>$("tooltip").style.display="none");window.addEventListener("resize",draw);
-updateAllocation();data=simulate(selection,preset);updateResults();renderHistory();showQuiz();
+let authMode="login";
+function renderAuthMode(){const signup=authMode==="signup";$("authHeading").textContent=signup?"创建学习账号":"登录 MarketLab";$("authIntro").textContent=signup?"只需设置用户名与密码。":"使用用户名和密码，继续你的学习档案。";$("sendLink").textContent=signup?"创建账号":"登录";$("switchMode").textContent=signup?"已有账号？登录":"创建新账号";$("loginPassword").autocomplete=signup?"new-password":"current-password"}
+$("accountBtn").onclick=()=>{accountUI();authMsg("");$("authDialog").showModal()};
+$("closeAuth").onclick=()=>$("authDialog").close();
+$("switchMode").onclick=()=>{authMode=authMode==="login"?"signup":"login";$("loginPassword").value="";authMsg("");renderAuthMode()};
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();if(!db){authMsg("账号服务暂未加载。","err");return}
+ const username=$("loginName").value.trim().toLowerCase(),password=$("loginPassword").value;
+ if(!/^[a-z0-9_]{3,24}$/.test(username)||password.length<12||password.length>128){authMsg("用户名须为 3–24 位英文、数字或下划线；密码至少 12 个字符。","err");return}
+ const signup=authMode==="signup",btn=$("sendLink");btn.disabled=true;$("switchMode").disabled=true;btn.textContent=signup?"正在创建…":"正在登录…";authMsg("");
+ try{
+  if(signup){const {data:registered,error}=await db.functions.invoke("marketlab-register",{body:{username,password}});if(error){let code="";try{code=(await error.context?.json())?.error||""}catch{};let msg=code==="username_unavailable"?"用户名已被使用，请换一个。":code==="registration_rate_limited"?"当前注册人数较多，请稍后再试。":"注册服务暂不可用。请确认管理员已部署注册服务。";authMsg(msg,"err");return}if(!registered?.ok){authMsg("账号未创建，请重试。","err");return}}
+  const {data:result,error}=await db.auth.signInWithPassword({email:username+"@marketlab.example",password});
+  if(error){if(signup){authMode="login";renderAuthMode();authMsg("账号可能已创建，但暂时无法登录。可以稍后使用同一用户名和密码重试。","err")}else authMsg("用户名或密码错误，或账号服务暂不可用。","err");return}
+  $("loginPassword").value="";authMode="login";renderAuthMode();
+  await applySession(result.session);authMsg("登录成功。","ok");if(cloudReady)$("authDialog").close();
+ }catch{authMsg("连接失败，请稍后重试。","err")}
+ finally{btn.disabled=false;$("switchMode").disabled=false;renderAuthMode()}
+};
+$("legacyLogin").onsubmit=async e=>{e.preventDefault();if(!db)return;const email=$("loginEmail").value.trim();if(!email)return;const b=$("legacyLink");b.disabled=true;try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:SITE_URL,shouldCreateUser:false}});authMsg(error?"无法发送旧版登录链接，请确认邮箱已注册。":"旧版登录链接已发送，请检查邮箱。",error?"err":"ok")}catch{authMsg("发送失败，请稍后重试。","err")}finally{b.disabled=false}};
+$("retrySync").onclick=()=>applySession(currentSession,true);
+$("signOut").onclick=async()=>{if(!db)return;const {error}=await db.auth.signOut({scope:"local"});if(error)authMsg("退出失败，请重试。","err");else{await applySession(null);authMsg("已退出。","ok")}};
+guestState();repaintAccountState();initializeAuth();renderAuthMode();setInterval(renderDaily,60000);
 </script></body></html>
