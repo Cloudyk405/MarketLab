@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c111a">
-<title>MarketLab V3.1 — 市场实验室</title>
+<title>MarketLab V3.2 — 市场实验室</title>
 <link rel="icon" href="brand-mark.svg" type="image/svg+xml">
 <style>
 :root{--bg:#0b1018;--panel:#121a27;--panel2:#162132;--line:#253246;--fg:#e9edf5;--muted:#94a3b8;--teal:#20d5b0;--red:#f0808d;--blue:#6d9ff8;--yellow:#fbc967}
@@ -54,7 +54,7 @@
 <article class="card bottom"><h2>理解检测</h2><p class="sub" id="quizCounter"></p><h3 id="question"></h3><div id="options"></div><div id="answerExplain" class="note" style="display:none"></div><button class="button" id="nextQuestion" style="display:none;margin-top:12px">下一题</button></article></section>
 <section class="page" id="history"><div class="heading"><div><h1>实验记录</h1><p>对比同一组虚构市场在不同参数下的结果。</p></div><button class="button" id="clearHistory">清除记录</button></div><article class="card"><div class="table-wrap"><table><thead><tr><th>实验情景</th><th>假设组合</th><th>期末资产</th><th>变化率</th><th>最大回撤</th></tr></thead><tbody id="records"></tbody></table></div><p id="noRecords" class="empty">尚无记录。运行一次情景实验即可保存结果。</p></article></section>
 </main>
-<footer class="foot">MarketLab V3.1 · 教育模拟 · 所有市场、指数与事件均为虚构。不连接券商、真实行情或资金账户；不提供投资建议。</footer>
+<footer class="foot">MarketLab V3.2 · 教育模拟 · 所有市场、指数与事件均为虚构。不连接券商、真实行情或资金账户；不提供投资建议。</footer>
 </div>
 <dialog id="authDialog" class="auth-dialog">
 <div class="row-flex"><div class="brand"><img src="brand-mark.svg" class="logo" alt="MarketLab 云朵羊金融图标"><strong>MarketLab</strong></div><button class="close" id="closeAuth" type="button" aria-label="关闭登录窗口">关闭</button></div>
@@ -65,12 +65,12 @@
 <button class="button btn-primary" id="sendLink" type="submit" style="width:100%">登录</button></form>
 <button id="switchMode" class="button" style="width:100%;margin-top:8px" type="button">创建新账号</button>
 <p style="font-size:11px;margin:12px 0 0">不需要邮箱。用户名可自由组合字符；密码不要求固定字符类型，但须符合身份验证服务的安全要求。没有邮箱的账号无法通过邮件找回。</p>
-<details style="margin-top:14px;color:var(--muted);font-size:12px"><summary>旧版邮箱档案登录</summary><form id="legacyLogin" style="margin-top:12px"><label for="loginEmail">已注册的邮箱</label><input type="email" autocomplete="email" id="loginEmail" placeholder="name@example.com" required maxlength="254"><button class="button" type="submit" id="legacyLink">发送旧版登录链接</button></form></details>
+
 </section>
 <section id="authUser" hidden><h2>云端学习档案</h2><p id="signedInEmail"></p><div class="note">不同账号的实验记录互相隔离。仅保存虚拟学习进度，不涉及真实证券账户或资金。</div><button class="button btn-primary" id="retrySync" style="width:100%;margin-top:12px">重新同步</button><details style="margin-top:14px;color:var(--muted);font-size:12px"><summary>修改密码</summary><form id="changePasswordForm"><label for="currentPassword">当前密码</label><input type="password" id="currentPassword" autocomplete="current-password" required maxlength="128"><label for="newPassword">新密码</label><input type="password" id="newPassword" autocomplete="new-password" required maxlength="128"><button class="button" type="submit" id="changePasswordButton" style="width:100%">保存新密码</button></form></details><button class="button" id="signOut" style="width:100%;margin-top:8px">退出登录</button></section>
 <div class="auth-msg" id="authMessage" role="status" aria-live="polite"></div>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 <script>
 "use strict";
 const capital=100000;
@@ -84,9 +84,8 @@ rotation:{name:"产业轮动",seed:2711,drift:[.003,.001,.011,.0012],vol:[.050,.
 const questions=[{q:"组合从 $100,000 上升到 $110,000，随后下降到 $99,000。最大回撤为多少？",a:["1%","10%","11%"],correct:1,ex:"最大回撤以历史高点为基准：(110,000 − 99,000) ÷ 110,000 = 10%。"},{q:"将资产分散到多个不同行业是否保证不会亏损？",a:["保证不会亏损","只在牛市有用","不能保证，只能改变风险分布"],correct:2,ex:"不同资产类别可能同时下跌。分散能减少部分集中风险，但不能消除市场风险。"},{q:"模拟结果显示某组合收益较高。这意味着什么？",a:["该组合未来一定更好","该组合在这一虚构情景里表现较好","应该依据模拟结果进行现实投资"],correct:1,ex:"实验涉及假设数据，不能作为对现实市场或未来结果的预测。"}];
 const $=id=>document.getElementById(id);
 let selection="steady",preset="balanced",data=null,questionIndex=0,quizDone=false,history=[];
-const SUPABASE_URL="https://trbifveloviqvsdlrgnt.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_rmtfUjsm5j-vGyVnVSfXyw_9VSuswmG";
-const SITE_URL="https://cloudyk405.github.io/MarketLab/";
+const SUPABASE_URL="https://ppdxuwimekmteihseyir.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_vzuUldqxxFS8_f-uciUK2w_5JfWOC6v";
 let db=null,activeUser=null,currentSession=null,cloudReady=false,loading=false,syncVersion=0,profileQueue=Promise.resolve(),previousVisit=null;
 try{if(window.supabase)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){console.error("Account service unavailable",e)}
 function readLocal(k,fallback){try{return JSON.parse(localStorage.getItem(k)||"null")??fallback}catch{return fallback}}
@@ -207,7 +206,6 @@ $("loginForm").onsubmit=async e=>{
  }catch{authMsg("连接失败，请稍后重试。","err")}
  finally{btn.disabled=false;$("switchMode").disabled=false;renderAuthMode()}
 };
-$("legacyLogin").onsubmit=async e=>{e.preventDefault();if(!db)return;const email=$("loginEmail").value.trim();if(!email)return;const b=$("legacyLink");b.disabled=true;try{const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:SITE_URL,shouldCreateUser:false}});authMsg(error?"无法发送旧版登录链接，请确认邮箱已注册。":"旧版登录链接已发送，请检查邮箱。",error?"err":"ok")}catch{authMsg("发送失败，请稍后重试。","err")}finally{b.disabled=false}};
 $("changePasswordForm").onsubmit=async e=>{e.preventDefault();if(!db||!activeUser)return;const old=$("currentPassword").value,next=$("newPassword").value;if(!validPassword(old)||!validPassword(next)){authMsg("请输入有效的当前密码和新密码。","err");return}const b=$("changePasswordButton");b.disabled=true;try{const {error}=await db.auth.updateUser({current_password:old,password:next});if(error){authMsg("无法修改密码，请检查当前密码和新密码的安全要求。","err");return}$("currentPassword").value="";$("newPassword").value="";authMsg("密码已更新。","ok")}catch{authMsg("修改密码失败，请稍后重试。","err")}finally{b.disabled=false}};
 $("retrySync").onclick=()=>applySession(currentSession,true);
 $("signOut").onclick=async()=>{if(!db)return;const {error}=await db.auth.signOut({scope:"local"});if(error)authMsg("退出失败，请重试。","err");else{await applySession(null);authMsg("已退出。","ok")}};
