@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>MarketLab V4.1 — 创业经营模拟</title>
+<link rel="icon" href="brand-mark.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#f7f9fb;--paper:#fff;--ink:#172537;--muted:#657387;--line:#e1e7ed;--green:#087f69;--green-soft:#e6f5f0;--red:#b83d50;--blue:#315cc4;--gold:#aa7225;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.6}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}button{transition:background .15s,border-color .15s,box-shadow .15s}[hidden]{display:none!important}
+.topbar{background:var(--paper);border-bottom:1px solid var(--line)}.top-inner{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px 26px;gap:18px}.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}.brand img{width:43px;height:43px;border-radius:11px}.brand strong{display:block;font-weight:850;font-size:22px;letter-spacing:-1.2px;line-height:1.15}.brand small{color:var(--muted);font-size:11px;letter-spacing:.08em}.header-right{display:flex;align-items:center;gap:10px}.tag{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);padding:5px 10px;border-radius:6px;color:var(--muted);font-size:11px;white-space:nowrap}.tag b{color:var(--green)}.save-status{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px}.save-dot{width:7px;height:7px;border-radius:100%;background:#8d9aab;display:inline-block;flex-shrink:0}.save-status.ok{color:var(--green)}.save-status.ok .save-dot{background:var(--green)}.save-status.err{color:var(--red)}.save-status.err .save-dot{background:var(--red)}
+.btn{border:1px solid var(--line);background:#fff;padding:10px 15px;border-radius:9px;font-weight:650;white-space:nowrap}.btn:hover:not(:disabled){border-color:var(--green);background:#f7fbf9}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover:not(:disabled){background:#066957;border-color:#066957}.btn-sm{font-size:12px;padding:7px 11px}.btn-block{width:100%}
+.shell{max-width:1440px;margin:auto;padding:0 26px 28px}.nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:25px;overflow:auto}.nav button{background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;padding:16px 1px 12px;color:var(--muted);font-weight:600}.nav button.active{color:var(--green);border-bottom-color:var(--green)}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 18px}.heading h1{margin:0;font-size:31px;line-height:1.16;letter-spacing:-1.25px}.heading p{margin:5px 0 0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--green);font-weight:750;margin-bottom:5px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 2px 6px #17253706;min-width:0}.card h2{font-size:17px;letter-spacing:-.4px;margin:0}.card h3{font-size:14px;margin:0}.sub{color:var(--muted);font-size:12px;margin:4px 0 14px}.row{display:flex;justify-content:space-between;align-items:center;gap:9px}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{padding:15px 17px}.metric label{color:var(--muted);font-size:12px}.metric strong{display:block;margin:4px 0 3px;letter-spacing:-.9px;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:11px}.up{color:var(--green)!important}.down{color:var(--red)!important}.num{font-variant-numeric:tabular-nums}.stack{display:grid;gap:16px}.spaced{margin-top:16px}.divider{height:1px;background:var(--line);margin:14px 0}.empty{padding:24px 12px;color:var(--muted);text-align:center}.foot{text-align:center;margin:25px 0 4px;font-size:11px;color:var(--muted)}
+.launcher{max-width:1000px;margin:32px auto 38px}.launch-top{padding:25px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.launch-top h1{font-size:33px;letter-spacing:-1.2px;margin:5px 0;line-height:1.22}.launch-top p{color:var(--muted);margin:8px 0 0}.initial{background:var(--green-soft);padding:18px 22px;border-radius:12px;min-width:185px}.initial span{display:block;color:#3b7165;font-size:12px}.initial strong{font-size:28px;letter-spacing:-.7px;color:#075d4e}.launch-body{padding:25px 28px}.sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 22px}.sector-btn{border:1px solid var(--line);border-radius:12px;background:white;text-align:left;padding:18px 15px;min-width:0}.sector-btn.selected{border:2px solid var(--green);padding:17px 14px;background:#f1faf7;box-shadow:0 0 0 2px #087f6912}.sector-btn:hover{border-color:var(--green)}.sector-icon{font-size:23px;border-radius:11px;display:inline-grid;place-items:center;width:44px;height:44px;background:#edf2f9;margin-bottom:9px;font-weight:700}.sector-btn strong{font-size:16px;display:block;margin-bottom:5px}.sector-btn p{color:var(--muted);font-size:12px;margin:8px 0;min-height:40px}.sector-btn small{display:block;font-size:11px;color:var(--muted)}
+.input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink)}.field label,.field>span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.launch-actions{display:flex;gap:12px;align-items:end}.launch-actions .field{flex:1}.launch-actions button{min-width:175px}.launch-note{color:var(--muted);font-size:12px;margin:14px 0 0}
+.event-box{border:1px solid #cde5dd;padding:14px 16px;background:#eff8f5;border-radius:11px;margin:0 0 13px}.event-box .tag{background:#fff;border-color:#d2e6de;color:#23685d}.event-box h3{font-size:16px;margin-top:7px}.event-box p{margin:4px 0 0;font-size:12px;color:#49685f}.event-effects{font-size:11px;color:#47695f;margin-top:8px}.actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.action-card{border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;padding:10px;display:flex;align-items:flex-start;gap:8px;min-height:84px;min-width:0}.action-card.selected{background:#ecf8f3;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.action-card:hover:not(:disabled){border-color:var(--green)}.action-card .action-icon{font-weight:800;color:var(--green);font-size:17px;line-height:1.6}.action-card strong{display:block;font-size:13px}.action-card small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}.action-cost{font-size:11px;font-weight:700;margin-top:4px}.control-title{font-size:12px;font-weight:700;margin:13px 0 6px}.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.choice-row button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 5px;font-size:12px}.choice-row button.selected{background:#eff8f5;color:var(--green);border-color:var(--green);font-weight:700}.range{width:100%;accent-color:var(--green);margin:10px 0 0}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.plan-summary{background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:12px}.plan-summary .row+.row{margin-top:5px}.plan-summary span{color:var(--muted)}.progress-row{margin:12px 0}.progress-row .row{font-size:12px}.track{height:7px;border-radius:100px;background:#e9edf2;overflow:hidden;margin-top:5px}.track i{display:block;height:100%;border-radius:100px;background:var(--green);transition:width .2s}.chart-wrap{position:relative;height:235px;margin-top:9px}.chart-wrap canvas{display:block;width:100%;height:100%}.chart-note{font-size:11px;color:var(--muted);margin:6px 0 0}.legend{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px}.legend i{height:3px;width:12px;border-radius:2px;background:var(--green)}.legend.small i{background:var(--blue)}.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.mini-metrics div{padding:10px;border:1px solid var(--line);border-radius:9px;background:#f8fafb}.mini-metrics span{font-size:11px;color:var(--muted);display:block}.mini-metrics strong{font-size:15px;letter-spacing:-.4px}
+.milestone{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.milestone:first-child{border-top:0}.medal{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#9da9b7;background:#f1f4f7;font-size:19px;flex-shrink:0}.milestone.earned .medal{background:#e4f3ec;color:var(--green)}.milestone strong{font-size:13px;display:block}.milestone small{font-size:11px;color:var(--muted);display:block}.milestone .check{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}.milestone.earned .check{color:var(--green)}.achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.achievement-grid .milestone{border:1px solid var(--line);padding:14px;border-radius:12px;background:#fff}.achievement-grid .milestone.earned{border-color:#c7e3d8;background:#fbfefc}
+.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:600px}th,td{border-bottom:1px solid var(--line);text-align:right;padding:12px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px;font-weight:650}td{font-size:12px}td strong{font-size:13px;display:block}td small{color:var(--muted)}tbody tr:last-child td{border:0}.sector-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.sector-tile strong{display:block;font-size:28px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.sector-tile label{font-size:12px;color:var(--muted)}.sector-tile small{font-size:12px}.sector-tile .chart-wrap{height:100px}.company-mark{height:35px;width:35px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:var(--blue);background:#edf2f9;flex-shrink:0}.company-cell{display:flex;align-items:center;gap:9px}.info{color:var(--muted);font-size:12px;padding:12px;background:#f5f8fb;border:1px solid var(--line);border-radius:10px}.alert{padding:12px 14px;border:1px solid #f0c8ce;background:#fff5f6;border-radius:10px;color:#9f3546;font-size:13px;margin-bottom:14px}.alert button{margin-left:7px;color:var(--red)}
+dialog{width:min(490px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:22px;box-shadow:0 24px 80px #17253733}dialog::backdrop{background:#17253766;backdrop-filter:blur(3px)}dialog h2{margin:12px 0 5px;font-size:24px;letter-spacing:-.6px}dialog p{color:var(--muted)}dialog label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}dialog form .primary{margin-top:13px}.auth-msg{margin-top:10px;font-size:12px;color:var(--muted);min-height:18px}.auth-msg.err{color:var(--red)}.auth-msg.ok{color:var(--green)}.auth-dialog details summary{cursor:pointer;color:var(--muted)}.result-title{font-size:20px;font-weight:800;letter-spacing:-.4px}.result-profit{font-size:34px;font-weight:850;letter-spacing:-1.3px;margin:6px 0 12px}.result-details{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:12px 0}.result-details div{padding:10px;border:1px solid var(--line);border-radius:10px}.result-details span{font-size:11px;color:var(--muted);display:block}.result-details strong{font-size:16px}.result-new{margin:10px 0;padding:10px;background:var(--green-soft);border-radius:9px;color:var(--green);font-size:12px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(2,1fr)}.achievement-grid{grid-template-columns:repeat(2,1fr)}.top-inner,.shell{padding-left:18px;padding-right:18px}.action-card{min-height:87px}}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.header-right .tag{display:none}.save-status{font-size:11px}.header-right{gap:8px}.heading h1{font-size:25px}.heading p{font-size:12px}.launcher{margin:12px auto}.launch-top{padding:19px;display:block}.launch-top h1{font-size:27px}.initial{margin-top:16px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}.initial strong{font-size:22px}.launch-body{padding:18px}.sector-grid{grid-template-columns:1fr;gap:9px}.sector-btn{display:grid;grid-template-columns:45px 1fr;align-items:start;gap:4px 10px;padding:13px}.sector-btn.selected{padding:12px}.sector-icon{grid-row:span 4;width:37px;height:37px}.sector-btn strong,.sector-btn p,.sector-btn small{grid-column:2;margin:0;min-height:0}.launch-actions{display:block}.launch-actions button{width:100%;margin-top:12px}.nav{gap:17px;margin-bottom:17px}.nav button{font-size:12px;padding:12px 1px}.sector-tiles{grid-template-columns:1fr;gap:9px}.sector-tile .chart-wrap{height:78px}.mini-metrics div{padding:8px}.metric strong{font-size:22px}.chart-wrap{height:215px}.achievement-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.shell,.top-inner{padding-left:11px;padding-right:11px}.top-inner{padding-top:12px;padding-bottom:12px}.brand img{width:34px;height:34px}.brand strong{font-size:18px}.brand small{font-size:9px}.header-right .save-status{display:none}.card{padding:13px}.metric{padding:12px}.metric strong{font-size:20px}.metrics{gap:8px}.heading{align-items:flex-start}.header-right .btn{font-size:11px;padding:7px 10px}.launch-top,.launch-body{padding:15px}.action-card{padding:8px;min-height:78px}.action-card strong{font-size:12px}.action-card small{font-size:10px}.mini-metrics strong{font-size:13px}}
+</style></head><body>
+<header class="topbar"><div class="top-inner">
+<div class="brand"><img src="brand-mark.svg" alt="MarketLab 云朵羊标志"><div><strong>MarketLab</strong><small>创业经营模拟</small></div></div>
+<div class="header-right"><div class="tag">难度 <b>中等</b></div><div class="save-status" id="syncStatus"><span class="save-dot"></span> 正在加载</div><button class="btn btn-sm" id="accountBtn">登录 / 注册</button></div>
+</div></header>
+<div class="shell">
+<nav class="nav" aria-label="游戏导航"><button data-page="dashboard" class="active">经营总览</button><button data-page="market">产业动态</button><button data-page="history">经营记录</button><button data-page="achievements">成就</button></nav>
+<div class="alert" id="syncAlert" hidden><span id="syncAlertText"></span> <button class="btn btn-sm" id="retryMain">重新同步</button><button class="btn btn-sm" id="resolveConflict" hidden>采用云端进度</button></div>
+<main>
+<section id="dashboard" class="page active">
+<div id="loadingGame" class="card empty" hidden>正在恢复经营档案…</div>
+<div id="launcher" class="launcher card" hidden style="padding:0">
+<div class="launch-top"><div><div class="eyebrow">MARKETLAB · 新创业生涯</div><h1>从一家小公司开始。</h1><p>选择你的行业，在变化的市场中经营自己的企业。每一次选择都会影响未来的公司。</p></div><div class="initial"><span>初始游戏资金</span><strong>£15,000</strong></div></div>
+<div class="launch-body"><h2>选择你的创业方向</h2><p class="sub">不同产品与行业具有不同成本、产能和需求。</p><div class="sector-grid" id="sectorChoices"></div><div class="launch-actions"><div class="field"><label for="companyName">公司名称（可自定义）</label><input class="input" id="companyName" maxlength="32" placeholder="输入公司名称"></div><button class="btn primary" id="startGame">开启创业生涯</button></div><p class="launch-note">游戏中的英镑为虚拟资金。公司、商品及市场变化均为虚构，无需充值。</p><button class="btn btn-sm" id="importGuest" hidden style="margin-top:10px">使用本设备的访客进度</button></div></div>
+<div id="game" hidden>
+<div class="heading"><div><div class="eyebrow" id="gameRank">创业公司</div><h1 id="companyTitle">我的企业</h1><p id="monthTitle">第 1 年 · 第 1 月</p></div><div class="tag" id="monthBadge">经营月 01</div></div>
+<div class="metrics">
+<div class="card metric"><label>可用经营现金</label><strong id="cash">£15,000</strong><small>初始游戏资金 £15,000</small></div>
+<div class="card metric"><label>上月营业额</label><strong id="sales">£0</strong><small id="salesDetail">等待首次营业</small></div>
+<div class="card metric"><label>上月经营利润</label><strong id="profit">£0</strong><small id="profitDetail">收入减去生产及经营开支</small></div>
+<div class="card metric"><label>顾客满意度</label><strong id="satisfaction">58/100</strong><small id="satisfactionDetail">产品与服务体验</small></div>
+</div>
+<div class="grid">
+<div class="stack">
+<article class="card"><div class="row"><div><h2>企业经营趋势</h2><p class="sub">最近 12 个经营月 · 经营现金</p></div><div class="legend"><i></i>现金</div></div><div class="chart-wrap"><canvas id="cashChart" aria-label="公司经营现金走势图"></canvas></div><p class="chart-note" id="chartNote">完成首月经营后，曲线将记录你的实际游戏进度。</p><div class="mini-metrics"><div><span>累计营业额</span><strong id="totalRevenue">£0</strong></div><div><span>累计经营利润</span><strong id="totalProfit">£0</strong></div><div><span>盈利月份</span><strong id="profitableMonths">0</strong></div></div></article>
+<article class="card"><div class="row"><h2>公司实力</h2><span class="tag" id="sectorLabel"></span></div><p class="sub" id="productLabel"></p><div id="companyStats"></div><div class="mini-metrics"><div><span>月度产能</span><strong id="capacityStat">0</strong></div><div><span>基础材料成本</span><strong id="unitStat">£0</strong></div><div><span>经营阶段</span><strong id="rankStat">创业</strong></div></div></article>
+<article class="card"><div class="row"><h2>阶段目标</h2><button class="btn btn-sm" data-jump="achievements">查看全部</button></div><div id="compactGoals"></div></article></div>
+<aside class="stack">
+<article class="card"><div class="row"><h2>本月决策</h2><span class="tag">每月一次</span></div><p class="sub">安排生产和经营计划，再结算本月。</p>
+<div class="event-box"><span class="tag" id="eventTag"></span><h3 id="eventTitle"></h3><p id="eventDetail"></p><div class="event-effects" id="eventEffects"></div></div>
+<div id="pauseNotice" class="alert" hidden>运营资金已不足以承担基础生产费用。本次生涯暂停，你可以重新开启一局。</div>
+<div id="decisionControls">
+<div class="control-title">1. 经营重点</div><div class="actions-grid" id="actionChoices"></div>
+<div class="control-title">2. 商品定价</div><div class="choice-row" id="priceChoices"></div>
+<div class="row control-title"><label for="production">3. 生产计划</label><strong id="productionValue">85%</strong></div><input type="range" class="range" id="production" min="25" max="100" step="5" value="85"><div class="range-labels"><span>保守 25%</span><span>满产 100%</span></div>
+<div class="plan-summary"><div class="row"><span>计划生产</span><b id="planUnits">—</b></div><div class="row"><span>产品单价</span><b id="planPrice">—</b></div><div class="row"><span>预计本月总支出</span><b id="planExpense">—</b></div></div>
+<button class="btn primary btn-block" id="advanceMonth">结算本月，进入下月</button><p class="chart-note" id="planWarning" aria-live="polite"></p>
+</div><button class="btn btn-block" id="restartGame" hidden>开启新创业生涯</button>
+</article><article class="card"><h2>最新经营报告</h2><div id="recentReport" class="empty">首月结算后，这里会显示结果及经营反馈。</div></article>
+</aside></div></div>
+</section>
+<section id="market" class="page"><div class="heading"><div><h1>产业动态</h1><p id="worldDate">虚构市场每日更新 · 每次访问会看到新的行业需求</p></div><span class="tag">游戏世界</span></div><div class="sector-tiles" id="marketTiles"></div><article class="card"><div class="row"><h2>虚构竞争企业</h2><span class="tag">仅经营信息</span></div><p class="sub">了解游戏世界中各行业的产品和竞争环境。</p><div class="table-scroll"><table><thead><tr><th>企业</th><th>所属行业</th><th>主要产品</th><th>行业需求指数</th><th>较昨日变化</th></tr></thead><tbody id="competitors"></tbody></table></div></article><p class="info spaced">行业需求指数随现实日期更新，表示虚构消费者需求强弱。它不是证券价格或行情；离开游戏期间不会自动发生经营支出。</p></section>
+<section id="history" class="page"><div class="heading"><div><h1>经营记录</h1><p>回顾每个月的决定、营业额、支出、利润和现金余额。</p></div></div><article class="card"><div id="historyEmpty" class="empty">暂无经营记录。完成首月结算后，报告会自动存档。</div><div id="historyTable" class="table-scroll" hidden><table><thead><tr><th>月份 / 决策</th><th>销量</th><th>营业额</th><th>支出</th><th>利润</th><th>期末现金</th></tr></thead><tbody id="historyRows"></tbody></table></div></article></section>
+<section id="achievements" class="page"><div class="heading"><div><h1>创业成就</h1><p id="achievementCount">已解锁 0 / 9</p></div></div><div class="achievement-grid" id="achievementGrid"></div></section>
+</main><footer class="foot">MarketLab V4.1 · 原创虚构企业经营游戏 · 无充值、无真实资金、无证券交易</footer>
+</div>
+<dialog id="authDialog" class="auth-dialog"><div class="row"><div class="brand"><img src="brand-mark.svg" alt="MarketLab 云朵羊标志"><strong>MarketLab</strong></div><button class="btn btn-sm" id="closeAuth" type="button" aria-label="关闭登录窗口">关闭</button></div>
+<section id="authGuest"><h2 id="authHeading">登录 MarketLab</h2><p id="authIntro">使用用户名和密码，继续你的创业生涯。</p><form id="loginForm"><label for="loginName">用户名</label><input type="text" id="loginName" autocomplete="username" spellcheck="false" maxlength="160" placeholder="中文、英文、数字、符号或 emoji" required><label for="loginPassword">密码</label><input type="password" id="loginPassword" autocomplete="current-password" placeholder="请输入密码" maxlength="128" required><button class="btn primary btn-block" id="sendLink" type="submit">登录</button></form><button id="switchMode" class="btn btn-block" style="margin-top:8px" type="button">创建新账号</button><p style="font-size:11px;margin:12px 0 0">不需要邮箱。密码须符合身份验证服务的安全要求。没有邮箱的账号无法通过邮件找回；请使用独立密码。</p></section>
+<section id="authUser" hidden><h2>云端游戏档案</h2><p id="signedInEmail"></p><div class="info">每位玩家的账号独立保存游戏进度。退出后可使用用户名和密码重新登录。</div><button class="btn primary btn-block" id="retrySync" style="margin-top:12px">重新同步</button><details style="margin-top:14px;color:var(--muted);font-size:12px"><summary>修改密码</summary><form id="changePasswordForm"><label for="currentPassword">当前密码</label><input type="password" id="currentPassword" autocomplete="current-password" required maxlength="128"><label for="newPassword">新密码</label><input type="password" id="newPassword" autocomplete="new-password" required maxlength="128"><button class="btn btn-block" type="submit" id="changePasswordButton" style="margin-top:10px">保存新密码</button></form></details><button class="btn btn-block" id="signOut" style="margin-top:8px">退出登录</button></section><div class="auth-msg" id="authMessage" role="status" aria-live="polite"></div></dialog>
+<dialog id="resultDialog"><div class="row"><div class="eyebrow" id="resultMonth">经营报告</div><button class="btn btn-sm" id="closeResult">关闭</button></div><h2 class="result-title" id="reportHeadline">本月结算完成</h2><div class="result-profit" id="reportProfit"></div><div id="reportStory" class="info"></div><div class="result-details" id="reportDetails"></div><div id="reportUnlocks" class="result-new" hidden></div><button id="continueGame" class="btn primary btn-block">进入下一个经营月</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script><script>
+"use strict";
+
+// Internal game units are unchanged to keep previous saves compatible. Displayed virtual currency is scaled to GBP (not a live exchange rate).
+const CAPITAL=100000;
+const GAME_GBP_PER_UNIT=0.15;
+const SECTORS=[
+ {id:"tech",icon:"◈",name:"星桥电子",industry:"消费电子",product:"智能桌面设备",description:"高附加值产品，但研发和材料成本较高。",price:189,unit:104,demand:240,capacity:300,fixed:13800,color:"#315cc4"},
+ {id:"eco",icon:"⌁",name:"青禾设计",industry:"绿色生活",product:"可持续生活用品",description:"需求相对稳定，品牌与供应效率很重要。",price:79,unit:39,demand:480,capacity:580,fixed:10500,color:"#147d6d"},
+ {id:"home",icon:"✳",name:"暖屿工坊",industry:"创意家居",product:"模块化家居用品",description:"客群广泛，但要应对季节与消费变化。",price:119,unit:63,demand:340,capacity:410,fixed:11900,color:"#aa7225"}
+];
+const COMPANIES=[
+ {name:"北辰智造",industry:"消费电子",focus:"智能配件",color:"#315cc4",sector:0},{name:"流光实验室",industry:"消费电子",focus:"桌面设备",color:"#315cc4",sector:0},
+ {name:"森语生活",industry:"绿色生活",focus:"环保用品",color:"#147d6d",sector:1},{name:"澄野制造",industry:"绿色生活",focus:"可重复使用产品",color:"#147d6d",sector:1},
+ {name:"岸屿家居",industry:"创意家居",focus:"收纳设计",color:"#aa7225",sector:2},{name:"木间设计",industry:"创意家居",focus:"家居配件",color:"#aa7225",sector:2}
+];
+const EVENTS=[
+ {title:"新消费趋势",detail:"顾客开始寻找更实用、更有特色的产品。",demand:1.14,cost:1,tag:"需求上升"},
+ {title:"供应链交期延长",detail:"原材料采购周期拉长，生产成本本月上升。",demand:.94,cost:1.16,tag:"成本上升"},
+ {title:"行业展览季",detail:"市场关注度增加，新产品更容易获得顾客的关注。",demand:1.15,cost:1.02,tag:"销售机会"},
+ {title:"消费增长放缓",detail:"部分顾客推迟购买，订单数量可能减少。",demand:.70,cost:1.06,tag:"需求走弱"},
+ {title:"物流效率提升",detail:"运输更顺畅，本月运营成本略有下降。",demand:1.03,cost:.91,tag:"成本下降"},
+ {title:"竞争对手新品发布",detail:"市场竞争加剧，顾客对质量和价格更加敏感。",demand:.79,cost:1.02,tag:"竞争加剧"},
+ {title:"口碑传播",detail:"消费者互相分享优质产品，品牌服务受到关注。",demand:1.12,cost:1,tag:"品牌机会"},
+ {title:"平稳经营月",detail:"市场总体平稳，常规运营决定本月表现。",demand:1,cost:1,tag:"市场平稳"},
+ {title:"节日消费旺季",detail:"家庭消费与礼品需求增长，销售机会增加。",demand:1.24,cost:1.04,tag:"旺季"},
+ {title:"材料价格回落",detail:"供应充足，部分生产材料的成本有所下降。",demand:1.01,cost:.88,tag:"成本下降"},
+ {title:"顾客需求变化",detail:"新客户群重视产品质量与实用性。",demand:.93,cost:1,tag:"产品挑战"},
+ {title:"区域合作活动",detail:"展厅与社区活动带来额外品牌曝光。",demand:1.09,cost:.98,tag:"销售机会"}
+];
+const ACTIONS=[
+ {id:"product",icon:"◈",name:"产品研发",cost:9500,desc:"品质 +9，未来产品更受欢迎",effect:{quality:9}},
+ {id:"brand",icon:"↗",name:"品牌宣传",cost:6500,desc:"知名度 +11，吸引更多顾客",effect:{brand:11}},
+ {id:"capacity",icon:"▥",name:"扩充产能",cost:12000,desc:"月产能 +20%，同时增加固定开支",effect:{capacity:1.2}},
+ {id:"efficiency",icon:"◎",name:"优化流程",cost:8000,desc:"单位成本下降 6%，长期节省开支",effect:{efficiency:.94}},
+ {id:"service",icon:"✳",name:"改善服务",cost:4500,desc:"顾客满意度 +12，增强回头客",effect:{service:12}},
+ {id:"hold",icon:"—",name:"常规经营",cost:0,desc:"保留现金，以当前产能正常经营",effect:{}}
+];
+const PRICE_MODES=[{id:"value",name:"亲民",mult:.89,volume:1.25},{id:"standard",name:"标准",mult:1,volume:1},{id:"premium",name:"精品",mult:1.16,volume:.76}];
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+const rnd=(seed,n)=>{let a=(seed^Math.imul(n+1,0x9e3779b9))>>>0;a=Math.imul(a^(a>>>16),0x21f0aaad);a=Math.imul(a^(a>>>15),0x735a2d97);return ((a^(a>>>15))>>>0)/4294967296};
+const sectorFor=s=>SECTORS.find(x=>x.id===s.sector)||SECTORS[0];
+const epoch=Date.UTC(2026,11,21);
+const worldDay=(d=Date.now())=>Math.max(0,Math.floor((d-epoch)/86400000));
+function demandIndex(i,day){return Math.round(clamp(100+9*Math.sin(day*.19+i*1.3)-9*Math.sin(i*1.3)+5*Math.sin(day*.07+i)-5*Math.sin(i)+Math.min(day*.025,15),70,140)*10)/10}
+const eventFor=s=>EVENTS[Math.floor(rnd(s.seed,s.month*3+7)*EVENTS.length)];
+const rankFor=s=>s.month>=37?"行业领航者":s.month>=25?"成熟企业":s.month>=13?"区域品牌":s.month>=7?"成长企业":"创业公司";
+function newGame(sector, seed, name, id){const b=SECTORS.find(x=>x.id===sector);if(!b)throw Error("invalid sector");return {schema:1,sector:b.id,name:String(name||b.name).trim().slice(0,32)||b.name,seed:seed>>>0,month:1,cash:CAPITAL,quality:48,brand:36,service:58,capacity:b.capacity,efficiency:1,totalRevenue:0,totalProfit:0,profitMonths:0,history:[],unlocks:[],lastVisit:worldDay(),actionId:id||"start-"+seed,ended:false}}
+const ACHIEVEMENTS=[
+ {id:"first",icon:"◇",name:"第一步",desc:"完成第一个经营月",test:s=>s.month>1},
+ {id:"profitable",icon:"↗",name:"初次盈利",desc:"任意一个月实现盈利",test:s=>s.profitMonths>0},
+ {id:"halfyear",icon:"◷",name:"半年经营",desc:"完成 6 个月",test:s=>s.month>=7},
+ {id:"brand",icon:"✦",name:"口碑品牌",desc:"知名度达到 75",test:s=>s.brand>=75},
+ {id:"quality",icon:"◈",name:"品质标杆",desc:"产品品质达到 85",test:s=>s.quality>=85},
+ {id:"customer",icon:"♡",name:"顾客认可",desc:"顾客满意度达到 90",test:s=>s.service>=90},
+ {id:"year",icon:"♛",name:"第一周年",desc:"完成 12 个月",test:s=>s.month>=13},
+ {id:"million",icon:"▥",name:"十五万销售",desc:"累计营业额达到 £150,000",test:s=>s.totalRevenue>=1000000},
+ {id:"twoYears",icon:"✳",name:"稳步成长",desc:"完成 24 个月",test:s=>s.month>=25}
+];
+function getPlan(s,actionId,priceId,production,day){
+ const b=sectorFor(s),act=ACTIONS.find(a=>a.id===actionId)||ACTIONS[5],mode=PRICE_MODES.find(p=>p.id===priceId)||PRICE_MODES[1],ev=eventFor(s),idx=demandIndex(SECTORS.indexOf(b),day)/100;
+ let quality=clamp(s.quality+(act.effect.quality||0),0,100),brand=clamp(s.brand+(act.effect.brand||0),0,100),service=clamp(s.service+(act.effect.service||0),0,100);
+ let capacity=Math.min(20000,Math.round(s.capacity*(act.effect.capacity||1))),efficiency=clamp(s.efficiency*(act.effect.efficiency||1),.61,1);
+ let price=Math.round(b.price*mode.mult*(.91+quality/500)),costPer=Math.round(b.unit*efficiency*ev.cost),fixed=Math.round(b.fixed*(.72+.28*capacity/b.capacity));
+ let units=Math.max(1,Math.round(capacity*clamp(Number(production)||85,25,100)/100));
+ // Only manufacture as many units as available operating cash can fund.
+ const available=Math.max(0,s.cash-act.cost-fixed);
+ units=Math.min(units,Math.floor(available/Math.max(costPer,1)));
+ const expected=b.demand*idx*ev.demand*mode.volume*(.58+quality*.0054+brand*.008+service*.0035);
+ const demand=Math.round(expected*(.80+.40*rnd(s.seed,s.month*3+1)));
+ let sold=Math.max(0,Math.min(units,demand)),revenue=sold*price,expense=act.cost+fixed+units*costPer,profit=revenue-expense;
+ return {act,mode,ev,quality,brand,service,capacity,efficiency,price,costPer,fixed,units,sold,demand,revenue,expense,profit,affordable:s.cash>=act.cost+fixed+costPer}
+}
+function closeMonth(s,action,price,production,day,actionId){
+ if(s.ended)throw Error("The company has paused.");const p=getPlan(s,action,price,production,day);if(!p.affordable)throw Error("Insufficient operating funds");
+ const cash=Math.max(0,s.cash+p.profit),service=clamp(p.service+(p.sold===p.units&&p.demand>p.units*1.08?-2:1),0,100);
+ const record={month:s.month,event:p.ev.title,action:p.act.id,sold:p.sold,units:p.units,revenue:p.revenue,expense:p.expense,project:p.act.cost,profit:p.profit,cash,price:p.price,demand:p.demand};
+ const next={...s,month:s.month+1,cash,quality:p.quality,brand:clamp(p.brand+(p.sold>0&&p.quality>=65?1:0)-(p.act.id==='brand'?0:1),0,100),service,capacity:p.capacity,efficiency:p.efficiency,totalRevenue:s.totalRevenue+p.revenue,totalProfit:s.totalProfit+p.profit,profitMonths:s.profitMonths+(p.profit>0?1:0),history:[record,...s.history].slice(0,120),lastVisit:day,actionId,ended:false};
+ const minCost=getPlan(next,"hold","standard",25,day);next.ended=!minCost.affordable;
+ next.unlocks=ACHIEVEMENTS.filter(a=>s.unlocks.includes(a.id)||a.test(next)).map(a=>a.id);return next;
+}
+function validState(s){
+ if(!s||s.schema!==1||!SECTORS.some(x=>x.id===s.sector)||typeof s.name!=="string"||s.name.length>64||!Number.isInteger(s.month)||s.month<1||!Number.isInteger(s.seed)||s.seed<0||s.seed>4294967295||!Array.isArray(s.history)||s.history.length>120||!Array.isArray(s.unlocks)||typeof s.actionId!=="string")return null;
+ const fields=["cash","quality","brand","service","capacity","efficiency","totalRevenue","totalProfit","profitMonths","lastVisit"];
+ if(fields.some(k=>!Number.isFinite(s[k]))||s.cash<0||s.cash>1e12||s.capacity<1||s.capacity>20000||s.efficiency<.6||s.efficiency>1||[s.quality,s.brand,s.service].some(x=>x<0||x>100))return null;
+ if(s.history.some(h=>!h||!Number.isInteger(h.month)||!ACTIONS.some(a=>a.id===h.action)||typeof h.event!=="string"||["sold","units","revenue","expense","project","profit","cash","price","demand"].some(k=>!Number.isFinite(h[k]))))return null;
+ if(s.unlocks.some(k=>!ACHIEVEMENTS.some(a=>a.id===k)))return null;
+ return s
+}
+
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n||0)*GAME_GBP_PER_UNIT).toLocaleString("en-GB",{style:"currency",currency:"GBP",minimumFractionDigits:0,maximumFractionDigits:2});
+const signedMoney=n=>(n>0?"+":"")+money(n);
+const signedPct=n=>(n>=0?"+":"")+n.toFixed(1)+"%";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const set=(id,v)=>{$(id).textContent=v};
+const statusColor=(id,n)=>{$(id).classList.toggle("up",n>0);$(id).classList.toggle("down",n<0)};
+const uidToken=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
+const randSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+const GUEST_KEY="marketlab.tycoon.guest.1";
+function readLocal(k,fallback=null){try{return JSON.parse(localStorage.getItem(k)||"null")??fallback}catch{return fallback}}
+function writeLocal(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function removeLocal(k){try{localStorage.removeItem(k)}catch{}}
+const pendingKey=uid=>"marketlab.tycoon.pending.1."+uid;
+let g=validState(readLocal(GUEST_KEY)),chosenSector="tech",actionChoice="hold",priceChoice="standard",production=85,activePage="dashboard";
+let activeUser=null,currentSession=null,cloudReady=false,loading=true,saving=false,revision=0,version=0,pending=null,conflict=false,authInitializing=true;
+function setSync(text,status=""){const el=$("syncStatus");el.className="save-status "+status;el.replaceChildren();const dot=document.createElement("span");dot.className="save-dot";el.append(dot,document.createTextNode(" "+text))}
+function authMsg(text,status=""){const m=$("authMessage");m.textContent=text;m.className="auth-msg "+status}
+function setAlert(message="",isConflict=false){$("syncAlert").hidden=!message;set("syncAlertText",message);$("resolveConflict").hidden=!isConflict;$("retryMain").hidden=!activeUser}
+function accountUI(){
+ $("accountBtn").textContent=activeUser?"我的账号":"登录 / 注册";$("authGuest").hidden=!!activeUser;$("authUser").hidden=!activeUser;
+ $("signedInEmail").textContent=activeUser?.user_metadata?.username||"已登录";$("retrySync").disabled=loading||saving;$("signOut").disabled=saving;
+}
+const blocked=()=>loading||saving||!!activeUser&&(!cloudReady||!!pending);
+const SUPABASE_URL="https://ppdxuwimekmteihseyir.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_vzuUldqxxFS8_f-uciUK2w_5JfWOC6v";
+let db=null;
+try{if(window.supabase)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){console.warn("Account service unavailable")}
+function resetPlan(){actionChoice="hold";priceChoice="standard";production=85;$("production").value="85"}
+function guest(){g=validState(readLocal(GUEST_KEY));revision=0;pending=null;conflict=false;cloudReady=false;loading=false;resetPlan();setAlert();setSync("访客 · 本机存档");renderAll()}
+function setPending(uid,item){pending=item;return writeLocal(pendingKey(uid),item)}
+function getPending(uid){const p=readLocal(pendingKey(uid));return p&&validState(p.state)&&Number.isInteger(p.base)&&p.base>=0?p:null}
+function clearPending(uid){pending=null;removeLocal(pendingKey(uid))}
+function current(uid,v){return activeUser?.id===uid&&version===v}
+async function fetchSave(uid){const {data,error}=await db.from("marketlab_game_saves").select("state,revision").eq("user_id",uid).maybeSingle();if(error)throw error;if(data&&(!validState(data.state)||!Number.isInteger(data.revision)))throw Error("Invalid cloud state");return data}
+async function sendPending(uid,v,item){
+ if(!current(uid,v))return false;
+ saving=true;setSync("正在云端存档…");accountUI();renderAll();
+ try{
+  const payload={state:item.state,revision:item.base+1,updated_at:new Date().toISOString()};
+  let res;
+  if(item.base===0)res=await db.from("marketlab_game_saves").insert({user_id:uid,...payload}).select("revision").single();
+  else res=await db.from("marketlab_game_saves").update(payload).eq("user_id",uid).eq("revision",item.base).select("revision").maybeSingle();
+  if(res.error||!res.data){
+   // A response can be lost after a successful save, or another device can save first.
+   const remote=await fetchSave(uid);
+   if(remote&&remote.state.actionId===item.state.actionId)res={data:remote,error:null};
+   else if((remote?.revision||0)!==item.base){
+    if(current(uid,v)){conflict=true;cloudReady=false;setSync("存档版本冲突","err");setAlert(getPending(uid)?.state.actionId===item.state.actionId?"另一设备已经保存了更新的经营进度。当前进度仍保留在本机。":"另一设备已经保存了更新的经营进度。目前的结果仅保留在此页面。",true)}
+    return false
+   }else throw res.error||Error("Save failed")
+  }
+  if(!current(uid,v))return false;
+  revision=res.data.revision;g=item.state;clearPending(uid);conflict=false;cloudReady=true;setAlert();setSync("云端已保存","ok");return true
+ }catch(e){if(current(uid,v)){cloudReady=false;setSync("存档未同步","err");setAlert(getPending(uid)?.state.actionId===item.state.actionId?"暂时无法保存到云端。当前经营结果已保留在本设备；请重新同步后继续。":"云端和本机备份均未成功。请保持页面打开，重新同步后继续。")};return false}
+ finally{if(current(uid,v)){saving=false;loading=false;accountUI();renderAll()}}
+}
+async function applySession(session,force=false){
+ const next=session?.user||null;currentSession=session||null;
+ if(!force&&next?.id===activeUser?.id&&(loading||cloudReady)&&!authInitializing)return;
+ if(saving&&next?.id===activeUser?.id)return;
+ const same=next?.id===activeUser?.id,oldPending=same?pending:null,v=++version;
+ activeUser=next;authInitializing=false;saving=false;cloudReady=false;loading=!!next;conflict=false;revision=0;pending=null;
+ accountUI();
+ if(!next){guest();return}
+ const uid=next.id;g=null;setAlert();setSync("恢复云端进度…");renderAll();
+ try{
+  const remote=await fetchSave(uid);if(!current(uid,v))return;
+  const local=oldPending||getPending(uid);
+  revision=remote?.revision||0;
+  if(local){
+   if(remote?.state.actionId===local.state.actionId){clearPending(uid);g=remote.state}
+   else if(local.base===revision){g=local.state;pending=local;loading=false;await sendPending(uid,v,local);return}
+   else{g=local.state;pending=local;loading=false;conflict=true;setSync("存档版本冲突","err");setAlert("另一设备已有更新的云端存档。当前未同步的进度保留在本机。",true);renderAll();accountUI();return}
+  }else g=remote?.state||null;
+  loading=false;cloudReady=true;resetPlan();setSync(g?"云端进度已恢复":"已登录 · 等待开局","ok");setAlert();accountUI();renderAll();authMsg("云端游戏档案已准备好。","ok");
+ }catch(err){
+  if(!current(uid,v))return;
+  loading=false;cloudReady=false;pending=oldPending||getPending(uid);g=pending?.state||null;
+  setSync("云端暂不可用","err");setAlert("无法读取云端游戏存档。请重新同步；为了保护原有进度，暂时不能开始新游戏。");accountUI();renderAll();authMsg("无法加载云端存档，请重新同步。","err")
+ }
+}
+async function initializeAuth(){
+ if(!db){authInitializing=false;guest();setSync("访客 · 账号服务暂不可用");return}
+ // Ignore the initial event; getSession handles the first load.
+ db.auth.onAuthStateChange((event,session)=>{if(event!=="INITIAL_SESSION")setTimeout(()=>applySession(session),0)});
+ try{const {data,error}=await db.auth.getSession();if(error)throw error;await applySession(data.session,true)}
+ catch{authInitializing=false;guest();setSync("访客 · 登录恢复失败","err")}
+}
+async function commitGame(next){
+ if(blocked())return false;g=next;
+ if(!activeUser){const ok=writeLocal(GUEST_KEY,g);setSync(ok?"访客 · 本机已保存":"访客 · 本机保存失败",ok?"ok":"err");setAlert(ok?"":"浏览器存储暂不可用，请不要关闭页面。");renderAll();return ok}
+ const userId=activeUser.id,v=version,item={state:next,base:revision};const locallySaved=setPending(userId,item);if(!locallySaved)setAlert("本机备份不可用，正在尝试云端保存。");
+ return sendPending(userId,v,item)
+}
+function showPage(p){activePage=p;document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===p));if(p==="market")renderMarket();if(p==="dashboard")requestAnimationFrame(drawCash);if(p==="history")renderHistory();if(p==="achievements")renderGoals()}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>showPage(b.dataset.jump));
+function buildLauncher(){
+ $("sectorChoices").innerHTML=SECTORS.map(b=>'<button class="sector-btn '+(b.id===chosenSector?"selected":"")+'" data-sector="'+b.id+'" type="button" aria-pressed="'+(b.id===chosenSector)+'"><span class="sector-icon" style="color:'+b.color+'">'+b.icon+'</span><strong>'+b.industry+'</strong><small>'+b.name+' · '+b.product+'</small><p>'+b.description+'</p><small>起始月产能 '+b.capacity+' 件</small></button>').join("");
+ $("sectorChoices").querySelectorAll("button").forEach(b=>b.onclick=()=>{chosenSector=b.dataset.sector;buildLauncher();if(!$("companyName").value)$("companyName").placeholder=SECTORS.find(x=>x.id===chosenSector).name});
+ $("companyName").placeholder=SECTORS.find(x=>x.id===chosenSector).name;
+ $("startGame").disabled=blocked();
+ $("importGuest").hidden=!(activeUser&&cloudReady&&revision===0&&validState(readLocal(GUEST_KEY)));$("importGuest").disabled=blocked()
+}
+$("startGame").onclick=async()=>{if(blocked()||g)return;const seed=randSeed(),name=$("companyName").value.trim();resetPlan();await commitGame(newGame(chosenSector,seed,name,uidToken()));showPage("dashboard")};
+$("importGuest").onclick=async()=>{const old=validState(readLocal(GUEST_KEY));if(!old||blocked()||!activeUser||revision!==0||g)return;if(!confirm("将这台设备上的访客经营进度复制到当前账号？访客进度仍会保留。"))return;await commitGame({...old,actionId:uidToken()});showPage("dashboard")};
+$("restartGame").onclick=async()=>{if(!g||!g.ended||blocked())return;if(!confirm("重新开局会替换当前游戏生涯的存档。确认开始新的经营生涯？"))return;const fresh=newGame(g.sector,randSeed(),g.name,uidToken());resetPlan();await commitGame(fresh);showPage("dashboard")};
+function renderCompany(){
+ if(!g)return;
+ let b=sectorFor(g),last=g.history[0],r=rankFor(g);
+ set("companyTitle",g.name);set("gameRank",r);set("monthTitle","第 "+(Math.floor((g.month-1)/12)+1)+" 年 · 第 "+((g.month-1)%12+1)+" 月 · "+b.industry);
+ set("monthBadge","经营月 "+String(g.month).padStart(2,"0"));set("cash",money(g.cash));set("sales",money(last?.revenue||0));set("salesDetail",last?"售出 "+last.sold+" / "+last.units+" 件":"等待首次营业");
+ set("profit",signedMoney(last?.profit||0));statusColor("profit",last?.profit||0);set("profitDetail",last?"总支出 "+money(last.expense):"收入减去生产及经营开支");
+ set("satisfaction",Math.round(g.service)+"/100");set("satisfactionDetail","产品与服务体验");set("totalRevenue",money(g.totalRevenue));set("totalProfit",signedMoney(g.totalProfit));statusColor("totalProfit",g.totalProfit);set("profitableMonths",g.profitMonths+" 个月");
+ set("chartNote",last?"每月结算后更新 · 经营现金，不包含现实资金":"完成首月经营后，曲线将记录你的游戏进度。");
+ set("sectorLabel",b.industry);set("productLabel","经营产品："+b.product);
+ const stats=[["产品品质",g.quality],["品牌知名度",g.brand],["顾客满意度",g.service]];
+ $("companyStats").innerHTML=stats.map(([name,val])=>'<div class="progress-row"><div class="row"><span>'+name+'</span><b class="num">'+Math.round(val)+'/100</b></div><div class="track"><i style="width:'+clamp(val,0,100)+'%"></i></div></div>').join("");
+ set("capacityStat",g.capacity.toLocaleString()+" 件");set("unitStat",money(Math.round(b.unit*g.efficiency)));set("rankStat",r.replace("公司",""));
+ $("pauseNotice").hidden=!g.ended;$("decisionControls").hidden=g.ended;$("restartGame").hidden=!g.ended;$("restartGame").disabled=blocked();
+ if(last){const a=ACTIONS.find(x=>x.id===last.action);$("recentReport").className="";$("recentReport").innerHTML='<div class="row" style="margin-top:10px"><strong>第 '+last.month+' 月 · '+esc(a?.name)+'</strong><b class="'+(last.profit>=0?"up":"down")+'">'+signedMoney(last.profit)+'</b></div><p class="sub">'+esc(last.event)+' · '+last.sold+' 件售出</p><div class="mini-metrics"><div><span>营业额</span><strong>'+money(last.revenue)+'</strong></div><div><span>支出</span><strong>'+money(last.expense)+'</strong></div><div><span>现金</span><strong>'+money(last.cash)+'</strong></div></div>'}else{$("recentReport").className="empty";set("recentReport","首月结算后，这里会显示结果及经营反馈。")}
+ renderPlan();renderGoals();if(activePage==="dashboard")requestAnimationFrame(drawCash)
+}
+function renderPlan(){
+ if(!g)return;const e=eventFor(g),b=sectorFor(g);set("eventTag",e.tag);set("eventTitle",e.title);set("eventDetail",e.detail);set("eventEffects","需求系数 "+Math.round(e.demand*100)+"% · 材料成本系数 "+Math.round(e.cost*100)+"%");
+ const unavailable=blocked()||g.ended;
+ $("actionChoices").innerHTML=ACTIONS.map(a=>{const maxed=(a.id==="product"&&g.quality>=100)||(a.id==="brand"&&g.brand>=100)||(a.id==="service"&&g.service>=100)||(a.id==="efficiency"&&g.efficiency<=.61)||(a.id==="capacity"&&g.capacity>=20000);const afford=getPlan(g,a.id,priceChoice,production,worldDay()).affordable;return '<button class="action-card '+(a.id===actionChoice?"selected":"")+'" type="button" data-action="'+a.id+'" aria-pressed="'+(a.id===actionChoice)+'" '+((unavailable||!afford||maxed)?"disabled":"")+'><span class="action-icon">'+a.icon+'</span><div><strong>'+a.name+'</strong><small>'+a.desc+'</small><div class="action-cost">'+(maxed?"已经达到上限":(a.cost?money(a.cost):"无额外支出"))+'</div></div></button>'}).join("");
+ $("actionChoices").querySelectorAll("button").forEach(button=>button.onclick=()=>{actionChoice=button.dataset.action;renderPlan()});
+ $("priceChoices").innerHTML=PRICE_MODES.map(a=>'<button data-price="'+a.id+'" class="'+(a.id===priceChoice?"selected":"")+'" aria-pressed="'+(a.id===priceChoice)+'" '+(unavailable?"disabled":"")+'>'+a.name+'</button>').join("");
+ $("priceChoices").querySelectorAll("button").forEach(button=>button.onclick=()=>{priceChoice=button.dataset.price;renderPlan()});
+ $("production").disabled=unavailable;set("productionValue",production+"%");
+ let plan=getPlan(g,actionChoice,priceChoice,production,worldDay());set("planUnits",plan.units+" 件");set("planPrice",money(plan.price));set("planExpense",money(plan.expense));
+ set("planWarning",!plan.affordable?"现金不足以执行该计划。":plan.units<g.capacity*production/100-1?"生产数量已受当前可用现金限制。":"实际销售数量由当月需求及经营情况决定。");
+ $("advanceMonth").disabled=unavailable||!plan.affordable
+}
+$("production").oninput=e=>{production=Number(e.target.value);renderPlan()};
+function showReport(old,next){
+ const last=next.history[0],a=ACTIONS.find(x=>x.id===last.action);set("resultMonth","第 "+last.month+" 月 · 经营报告");
+ set("reportHeadline",last.profit>=0?"本月实现经营盈利":"本月出现经营亏损");set("reportProfit",signedMoney(last.profit));statusColor("reportProfit",last.profit);
+ const feedback=last.sold===last.units&&last.demand>last.units?"商品全部售出，仍有部分顾客需求未满足。":last.sold<last.units?"部分商品未售出，生产开支已计入当月成本。":"产量和市场需求较为接近。";
+ set("reportStory",last.event+"。你选择了"+a.name+"。"+feedback);
+ $("reportDetails").innerHTML=[["实际销量",last.sold+" 件"],["月度营业额",money(last.revenue)],["总支出",money(last.expense)],["现金余额",money(last.cash)]].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join("");
+ const unlocked=next.unlocks.filter(x=>!old.unlocks.includes(x)).map(x=>ACHIEVEMENTS.find(a=>a.id===x).name);
+ $("reportUnlocks").hidden=!unlocked.length;set("reportUnlocks","新成就："+unlocked.join("、"));
+ set("continueGame",next.ended?"返回经营档案":"进入下一个经营月");
+ if(!$("resultDialog").open)$("resultDialog").showModal()
+}
+$("advanceMonth").onclick=async()=>{if(blocked()||!g||g.ended)return;const old=g;let next;try{next=closeMonth(old,actionChoice,priceChoice,production,worldDay(),uidToken())}catch{return};resetPlan();const result=commitGame(next);showReport(old,next);await result};
+$("closeResult").onclick=$("continueGame").onclick=()=>$("resultDialog").close();
+function plot(canvas,points,labels,{color="#087f69",format=v=>money(v),small=false}={}){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext("2d");if(!ctx)return;ctx.scale(dpr,dpr);
+ const min=Math.min(...points),max=Math.max(...points),gap=Math.max(small?2:1000,(max-min)*.18),lo=min-gap,hi=max+gap;
+ const l=small?4:(w<400?51:65),r=w-10,t=12,bt=h-(small?9:27),X=i=>points.length===1?(l+r)/2:l+(r-l)*i/(points.length-1),Y=v=>bt-(v-lo)/(hi-lo)*(bt-t);
+ ctx.font="10px system-ui";ctx.lineWidth=1;ctx.strokeStyle="#e3e9ee";ctx.fillStyle="#657387";ctx.textAlign="right";
+ if(!small)for(let i=0;i<4;i++){let v=lo+(hi-lo)*i/3,y=Y(v);ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.fillText(format(v),l-7,y+3)}
+ if(points.length>1){const fill=ctx.createLinearGradient(0,t,0,bt);fill.addColorStop(0,color+"23");fill.addColorStop(1,color+"00");ctx.beginPath();points.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.lineTo(X(points.length-1),bt);ctx.lineTo(X(0),bt);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.4;ctx.lineJoin="round";points.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
+ ctx.beginPath();ctx.arc(X(points.length-1),Y(points[points.length-1]),small?2:4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+ if(!small){ctx.fillStyle="#657387";ctx.textAlign="center";for(let i=0;i<labels.length;i++)if(i===0||i===labels.length-1||i%Math.max(1,Math.ceil(labels.length/5))===0)ctx.fillText(labels[i],X(i),h-8)}
+}
+function drawCash(){if(!g)return;const h=g.history.slice(0,12).reverse(),pts=h.map(x=>x.cash),labels=h.map(x=>"M"+x.month);if(g.month<=13){pts.unshift(CAPITAL);labels.unshift("起点")}if(!pts.length){pts.push(CAPITAL);labels.push("起点")}plot($("cashChart"),pts,labels,{format:v=>(v<0?"−":"")+"£"+(Math.abs(v)*GAME_GBP_PER_UNIT/1000).toLocaleString("en-GB",{maximumFractionDigits:1})+"k"})}
+function renderMarket(){
+ const day=worldDay();set("worldDate","游戏日期："+new Date(epoch+day*86400000).toISOString().slice(0,10)+" · 虚构市场每日更新");
+ $("marketTiles").innerHTML=SECTORS.map((b,i)=>{let v=demandIndex(i,day),prev=demandIndex(i,Math.max(0,day-1)),diff=(v/prev-1)*100;return '<article class="card sector-tile"><label>'+b.industry+' · 需求指数</label><div class="row"><strong>'+v.toFixed(1)+'</strong><small class="'+(diff>0?"up":diff<0?"down":"")+'">'+signedPct(diff)+'</small></div><div class="chart-wrap"><canvas id="demandChart'+i+'" aria-label="'+b.industry+'虚构需求指数"></canvas></div><small style="color:var(--muted)">最近 14 天 · 较昨日'+(g&&day>g.lastVisit?' · 较上次结算 '+signedPct((v/demandIndex(i,g.lastVisit)-1)*100):'')+'</small></article>'}).join("");
+ $("competitors").innerHTML=COMPANIES.map(c=>{let val=demandIndex(c.sector,day),prev=demandIndex(c.sector,Math.max(0,day-1)),p=(val/prev-1)*100;return '<tr><td><div class="company-cell"><div class="company-mark" style="color:'+c.color+'">'+esc(c.name[0])+'</div><div><strong>'+esc(c.name)+'</strong><small>虚构企业</small></div></div></td><td>'+c.industry+'</td><td>'+c.focus+'</td><td>'+val.toFixed(1)+'</td><td class="'+(p>0?"up":p<0?"down":"")+'">'+signedPct(p)+'</td></tr>'}).join("");
+ if(activePage==="market")requestAnimationFrame(()=>SECTORS.forEach((b,i)=>{const values=Array.from({length:14},(_,n)=>demandIndex(i,Math.max(0,day-13+n)));plot($("demandChart"+i),values,[],{color:b.color,small:true})}))
+}
+function renderHistory(){let records=g?.history||[];$("historyEmpty").hidden=!!records.length;$("historyTable").hidden=!records.length;$("historyRows").innerHTML=records.map(h=>'<tr><td><strong>第 '+h.month+' 月 · '+esc(ACTIONS.find(a=>a.id===h.action)?.name)+'</strong><small>'+esc(h.event)+'</small></td><td>'+h.sold+' 件</td><td>'+money(h.revenue)+'</td><td>'+money(h.expense)+'</td><td class="'+(h.profit>=0?"up":"down")+'">'+signedMoney(h.profit)+'</td><td>'+money(h.cash)+'</td></tr>').join("")}
+function goalHTML(a,earned){return '<div class="milestone '+(earned?"earned":"")+'"><span class="medal" aria-hidden="true">'+a.icon+'</span><div><strong>'+a.name+'</strong><small>'+a.desc+'</small></div><span class="check">'+(earned?"已解锁":"未解锁")+'</span></div>'}
+function renderGoals(){const unlocked=g?.unlocks||[];set("achievementCount","已解锁 "+unlocked.length+" / "+ACHIEVEMENTS.length);$("achievementGrid").innerHTML=ACHIEVEMENTS.map(a=>goalHTML(a,unlocked.includes(a.id))).join("");$("compactGoals").innerHTML=ACHIEVEMENTS.filter(a=>!unlocked.includes(a.id)).slice(0,3).map(a=>goalHTML(a,false)).join("")||'<div class="info spaced">本次生涯全部成就已达成！仍可继续经营。</div>'}
+function renderAll(){
+ $("loadingGame").hidden=!loading;
+ $("launcher").hidden=loading||!!g;$("game").hidden=loading||!g;
+ if(!loading&&!g)buildLauncher();if(g&&!loading)renderCompany();renderHistory();renderGoals();if(activePage==="market")renderMarket();accountUI()
+}
+$("retryMain").onclick=$("retrySync").onclick=()=>{if(!saving&&activeUser)applySession(currentSession,true)};
+$("resolveConflict").onclick=()=>{if(!activeUser||!conflict)return;if(!confirm("采用云端存档会放弃当前设备上未同步的变更。确认？"))return;clearPending(activeUser.id);conflict=false;applySession(currentSession,true)};
+window.addEventListener("resize",()=>{if(activePage==="dashboard")drawCash();if(activePage==="market")renderMarket()});
+setInterval(()=>{if(activePage==="market")renderMarket()},60000);
+async function accountIdentity(raw) {
+  const display=String(raw).normalize("NFC").trim();
+  const canonical=display.normalize("NFKC").toLowerCase();
+  if(!display||[...display].length>80||/[\u0000-\u001f\u007f]/u.test(display))return null;
+  if(/^[a-z0-9_]{3,24}$/.test(canonical))return {display,alias:canonical+"@marketlab.example"};
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonical));
+  const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+  return {display,alias:"u-"+hash.slice(0,52)+"@marketlab.example"};
+}
+function validPassword(password){return typeof password==="string"&&password.length>0&&new TextEncoder().encode(password).length<=72}
+let authMode="login";
+function renderAuthMode(){const signup=authMode==="signup";$("authHeading").textContent=signup?"创建游戏账号":"登录 MarketLab";$("authIntro").textContent=signup?"只需设置用户名与密码。":"使用用户名和密码，继续你的创业生涯。";$("sendLink").textContent=signup?"创建账号":"登录";$("switchMode").textContent=signup?"已有账号？登录":"创建新账号";$("loginPassword").autocomplete=signup?"new-password":"current-password"}
+$("accountBtn").onclick=()=>{accountUI();authMsg("");$("authDialog").showModal()};
+$("closeAuth").onclick=()=>$("authDialog").close();
+$("switchMode").onclick=()=>{authMode=authMode==="login"?"signup":"login";$("loginPassword").value="";authMsg("");renderAuthMode()};
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();if(!db){authMsg("账号服务暂未加载。","err");return}
+ const password=$("loginPassword").value;let account;try{account=await accountIdentity($("loginName").value)}catch{authMsg("无法处理用户名，请尝试重新打开网站。","err");return}
+ if(!account||!validPassword(password)){authMsg("请填写非空用户名和密码。用户名最多 80 个字符；密码不能超过 72 字节。","err");return}
+ const username=account.display;
+ const signup=authMode==="signup",btn=$("sendLink");btn.disabled=true;$("switchMode").disabled=true;btn.textContent=signup?"正在创建…":"正在登录…";authMsg("");
+ try{
+  if(signup){const {data:registered,error}=await db.functions.invoke("marketlab-register",{body:{username,password}});if(error){let code="";try{code=(await error.context?.json())?.error||""}catch{};let msg=code==="username_unavailable"?"用户名已被使用，请换一个。":code==="registration_rate_limited"?"当前注册人数较多，请稍后再试。":code==="password_rejected"?"密码不符合身份验证服务的安全要求，请换一个密码。":"注册服务暂不可用。请稍后再试。";authMsg(msg,"err");return}if(!registered?.ok){authMsg("账号未创建，请重试。","err");return}}
+  const {data:result,error}=await db.auth.signInWithPassword({email:account.alias,password});
+  if(error){if(signup){authMode="login";renderAuthMode();authMsg("账号可能已创建，但暂时无法登录。可以稍后使用同一用户名和密码重试。","err")}else authMsg("用户名或密码错误，或账号服务暂不可用。","err");return}
+  $("loginPassword").value="";authMode="login";renderAuthMode();
+  await applySession(result.session);authMsg("登录成功。","ok");if(cloudReady)$("authDialog").close();
+ }catch{authMsg("连接失败，请稍后重试。","err")}
+ finally{btn.disabled=false;$("switchMode").disabled=false;renderAuthMode()}
+};
+$("changePasswordForm").onsubmit=async e=>{e.preventDefault();if(!db||!activeUser)return;const old=$("currentPassword").value,next=$("newPassword").value;if(!validPassword(old)||!validPassword(next)){authMsg("请输入有效的当前密码和新密码。","err");return}const b=$("changePasswordButton");b.disabled=true;try{const {error}=await db.auth.updateUser({current_password:old,password:next});if(error){authMsg("无法修改密码，请检查当前密码和新密码的安全要求。","err");return}$("currentPassword").value="";$("newPassword").value="";authMsg("密码已更新。","ok")}catch{authMsg("修改密码失败，请稍后重试。","err")}finally{b.disabled=false}};
+
+$("signOut").onclick=async()=>{if(!db||saving)return;const {error}=await db.auth.signOut({scope:"local"});if(error)authMsg("退出失败，请重试。","err");else{await applySession(null);authMsg("已退出。","ok")}};
+
+renderAll();renderAuthMode();initializeAuth();
+</script></body></html>
